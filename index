@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1e5631" />
+  <title>Ficha de Campo – Aves de Sogay</title>
+  <style>
+    :root {
+      --primary: #1e5631;
+      --primary-dark: #143d22;
+      --primary-light: #e8f3ec;
+      --accent: #2e7d32;
+      --bg: #f3f5f4;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --info: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    header h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.3px; }
+    .badge-offline {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid #e5e7eb;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--primary-light);
+      padding-bottom: 6px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.78rem; font-weight: 600; color: #374151; }
+    input[type="text"], input[type="date"], input[type="time"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(30, 86, 49, 0.15);
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.8; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--primary-light); color: var(--primary-dark); }
+    .btn-info { background: #e0f2fe; color: #0369a1; }
+    .btn-warning { background: #fef3c7; color: #b45309; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 6px 9px; font-size: 0.78rem; }
+    .row-inline { display: flex; gap: 6px; align-items: center; }
+    .transect-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: #dcfce7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+      border: 1px solid #86efac;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .obs-card {
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+    .obs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+    }
+    .thumb-preview {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      z-index: 60;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+    }
+    .bottom-bar .btn { flex: 1; max-width: 210px; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .helper-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>FICHA DE CAMPO – AVES DE SOGAY</h1>
+    <div style="font-size:0.74rem; opacity:0.9;" id="statusSave">Guardado automático en dispositivo</div>
+  </div>
+  <div class="row-inline">
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="openSavedModal()">📂 Fichas (<span id="savedCount">0</span>)</button>
+    <span class="badge-offline">100% Offline</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- DATOS GENERALES -->
+  <div class="card">
+    <div class="card-title">
+      <span>1. Datos Generales del Muestreo</span>
+      <button class="btn btn-sm btn-secondary" onclick="newRecord()">+ Nueva Ficha</button>
+    </div>
+
+    <div class="grid-3">
+      <div class="field">
+        <label>Fecha</label>
+        <input type="date" id="fecha" onchange="autoSave()" />
+      </div>
+      <div class="field">
+        <label>Tipo de Muestreo</label>
+        <div class="chip-group" id="tipoGroup">
+          <div class="chip active" data-val="Punto" onclick="setTipo('Punto')">Punto</div>
+          <div class="chip" data-val="Transecto" onclick="setTipo('Transecto')">Transecto (100 m)</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>N° Punto / Transecto</label>
+        <input type="text" id="numero" placeholder="Ej. P-01 o T-01" oninput="autoSave()" />
+      </div>
+    </div>
+
+    <div class="field full" style="margin-top:10px;">
+      <label>Ambiente (puede marcar varios)</label>
+      <div class="chip-group" id="ambienteGroup">
+        <div class="chip" data-val="Casas/plaza" onclick="toggleChip(this, 'ambiente')">Casas/plaza</div>
+        <div class="chip" data-val="Cultivos/andenería" onclick="toggleChip(this, 'ambiente')">Cultivos/andenería</div>
+        <div class="chip" data-val="Quebrada/agua" onclick="toggleChip(this, 'ambiente')">Quebrada/agua</div>
+        <div class="chip" data-val="Otro" onclick="toggleChip(this, 'ambiente')">Otro</div>
+      </div>
+      <input type="text" id="ambienteOtro" placeholder="Especifique otro ambiente..." style="margin-top:6px; display:none;" oninput="autoSave()" />
+    </div>
+
+    <div class="grid-2" style="margin-top:10px;">
+      <div class="field">
+        <label>Hora Inicio</label>
+        <div class="row-inline">
+          <input type="time" id="horaInicio" onchange="autoSave()" />
+          <button class="btn btn-secondary btn-sm" onclick="setNow('horaInicio')">Ahora</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Hora Fin</label>
+        <div class="row-inline">
+          <input type="time" id="horaFin" onchange="autoSave()" />
+          <button class="btn btn-secondary btn-sm" onclick="setNow('horaFin')">Ahora</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:10px;">
+      <div class="field">
+        <label>Clima</label>
+        <div class="chip-group" id="climaGroup">
+          <div class="chip" data-val="sol" onclick="toggleChip(this, 'clima')">Sol</div>
+          <div class="chip" data-val="nublado" onclick="toggleChip(this, 'clima')">Nublado</div>
+          <div class="chip" data-val="viento" onclick="toggleChip(this, 'clima')">Viento</div>
+          <div class="chip" data-val="lluvia" onclick="toggleChip(this, 'clima')">Lluvia</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Ruido Ambiental</label>
+        <div class="chip-group" id="ruidoGroup">
+          <div class="chip" data-val="bajo" onclick="setSingleChip(this, 'ruido')">Bajo</div>
+          <div class="chip" data-val="medio" onclick="setSingleChip(this, 'ruido')">Medio</div>
+          <div class="chip" data-val="alto" onclick="setSingleChip(this, 'ruido')">Alto</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:10px;">
+      <div class="field">
+        <label>Observador</label>
+        <input type="text" id="observador" placeholder="Nombre" oninput="autoSave()" />
+      </div>
+      <div class="field">
+        <label>2.° Observador</label>
+        <input type="text" id="observador2" placeholder="Nombre" oninput="autoSave()" />
+      </div>
+      <div class="field">
+        <label>Anotador</label>
+        <input type="text" id="anotador" placeholder="Nombre" oninput="autoSave()" />
+      </div>
+      <div class="field">
+        <label>Código / N° Fotos</label>
+        <input type="text" id="fotosCodigo" placeholder="Ej. IMG_001 - 015" oninput="autoSave()" />
+      </div>
+      <div class="field" style="grid-column: span 2;">
+        <label>Coordinador</label>
+        <input type="text" id="coordinador" placeholder="Nombre del coordinador" oninput="autoSave()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- UBICACIÓN GPS Y MODO PUNTO / TRANSECTO -->
+  <div class="card">
+    <div class="card-title">
+      <span>2. Ubicación GPS, Transecto 100 m y Foto del Sitio</span>
+      <span id="gpsAccuracy" style="font-size:0.75rem; color:var(--muted);">GPS inactivo</span>
+    </div>
+
+    <!-- MODO PUNTO -->
+    <div id="puntoSection">
+      <div class="grid-2">
+        <div class="field">
+          <label>Coordenadas del Punto (Lat, Lon)</label>
+          <div class="row-inline">
+            <input type="text" id="coordenadas" placeholder="-16.543210, -71.432100" oninput="autoSave()" />
+            <button class="btn btn-primary btn-sm" onclick="captureGPS('coordenadas')">📍 GPS</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Radio de referencia ("Dentro")</label>
+          <select id="radioPunto" onchange="autoSave()">
+            <option value="25 m">25 metros</option>
+            <option value="30 m" selected>30 metros</option>
+            <option value="50 m">50 metros</option>
+            <option value="Libre">Sin límite fijo</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODO TRANSECTO 100M -->
+    <div id="transectoSection" class="transect-box" style="display:none;">
+      <div style="font-weight:700; font-size:0.86rem; color:var(--primary-dark); margin-bottom:8px;">
+        📏 Control de Transecto Lineal (Meta: 100 metros)
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Coordenada Inicial (0 m)</label>
+          <div class="row-inline">
+            <input type="text" id="coordInicio" placeholder="Lat, Lon inicio" oninput="recalcTransect(); autoSave();" />
+            <button class="btn btn-primary btn-sm" onclick="captureGPS('coordInicio')">📍 Inicio</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Coordenada Final (100 m)</label>
+          <div class="row-inline">
+            <input type="text" id="coordFin" placeholder="Lat, Lon fin" oninput="recalcTransect(); autoSave();" />
+            <button class="btn btn-primary btn-sm" onclick="captureGPS('coordFin')">📍 Fin</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="row-inline" style="justify-content:space-between;">
+          <span style="font-size:0.82rem; font-weight:700;">Distancia recorrida: <span id="distActual">0.0</span> / 100 m</span>
+          <button class="btn btn-sm btn-warning" id="btnTrack" onclick="toggleLiveTracking()">▶ Iniciar Rastreo GPS</button>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="transectProgress"></div>
+        </div>
+        <div class="helper-note" id="transectHint">Presiona "📍 Inicio" al empezar a caminar y activa el rastreo GPS para medir los 100 m en tiempo real.</div>
+      </div>
+    </div>
+
+    <!-- FOTO DEL PUNTO / COORDENADAS -->
+    <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
+      <label style="display:block; margin-bottom:6px;">Foto del Punto / Coordenadas / Hábitat</label>
+      <div class="row-inline" style="flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" onclick="triggerPhoto('siteCamera')">📷 Tomar Foto</button>
+        <button class="btn btn-info btn-sm" onclick="triggerPhoto('siteGallery')">🖼️ Galería</button>
+        <label style="display:inline-flex; align-items:center; gap:5px; font-weight:500; font-size:0.8rem; cursor:pointer;">
+          <input type="checkbox" id="stampGps" checked /> Estampar coordenadas GPS en la foto
+        </label>
+      </div>
+      <input type="file" id="siteCamera" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(this)" />
+      <input type="file" id="siteGallery" accept="image/*" style="display:none;" onchange="handleSitePhoto(this)" />
+
+      <div id="sitePhotoContainer" style="margin-top:8px; display:none; align-items:center; gap:10px;">
+        <img id="sitePhotoThumb" class="thumb-preview" onclick="openImageModal(state.sitePhoto, 'Foto del Sitio / Coordenadas')" />
+        <div style="font-size:0.78rem; color:var(--muted);">
+          <div>Foto guardada en la ficha (se incluirá en Google Earth .KML).</div>
+          <button class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="removeSitePhoto()">Eliminar foto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTRO DE AVES -->
+  <div class="card">
+    <div class="card-title">
+      <span>3. Registro de Especies Observadas (<span id="totalInd">0</span> ind. / <span id="totalEsp">0</span> reg.)</span>
+      <button class="btn btn-primary btn-sm" onclick="addRow()">+ Agregar Fila</button>
+    </div>
+
+    <div id="rowsContainer"></div>
+
+    <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <button class="btn btn-secondary" onclick="addRow()">+ Añadir otra observación</button>
+      <span class="helper-note"><strong>V</strong> = visto; <strong>E</strong> = escuchado. Si solo voló, anotar <strong>"vuelo"</strong>.</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- BARRA INFERIOR DE EXPORTACIÓN -->
+<div class="bottom-bar">
+  <button class="btn btn-primary" onclick="exportKML()">🌍 Google Earth (.KML)</button>
+  <button class="btn btn-secondary" onclick="exportCSV()">📊 Excel (.CSV)</button>
+  <button class="btn btn-info" onclick="copySummary()">📋 Copiar Resumen</button>
+</div>
+
+<!-- MODAL DE FICHAS GUARDADAS -->
+<div class="modal" id="savedModal">
+  <div class="modal-content">
+    <div class="card-title">
+      <span>Fichas Guardadas en este Celular</span>
+      <button class="btn btn-sm btn-danger" onclick="closeModal('savedModal')">Cerrar</button>
+    </div>
+    <div id="savedList"></div>
+    <p class="helper-note">Todos los registros y fotos se almacenan localmente en tu navegador sin necesidad de internet.</p>
+  </div>
+</div>
+
+<!-- MODAL VISOR DE IMAGEN -->
+<div class="modal" id="imgModal">
+  <div class="modal-content" style="text-align:center;">
+    <div class="card-title">
+      <span id="imgModalTitle">Vista Previa</span>
+      <button class="btn btn-sm btn-danger" onclick="closeModal('imgModal')">Cerrar</button>
+    </div>
+    <img id="imgModalFull" style="max-width:100%; max-height:65vh; border-radius:8px; margin-bottom:10px;" />
+    <div>
+      <a id="imgDownloadLink" class="btn btn-primary btn-sm" download="foto_aves_sogay.jpg">⬇️ Descargar Imagen (.JPG)</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'aves_sogay_fichas_v2';
+  const CURRENT_KEY = 'aves_sogay_current_v2';
+
+  let watchId = null;
+  let alert100Shown = false;
+
+  let state = createDefaultState();
+
+  function createDefaultState() {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    return {
+      id: 'ficha_' + Date.now(),
+      fecha: `${yyyy}-${mm}-${dd}`,
+      tipo: 'Punto',
+      numero: '',
+      ambiente: [],
+      ambienteOtro: '',
+      horaInicio: '',
+      horaFin: '',
+      clima: [],
+      ruido: '',
+      observador: '',
+      observador2: '',
+      anotador: '',
+      fotosCodigo: '',
+      coordinador: '',
+      coordenadas: '',
+      radioPunto: '30 m',
+      coordInicio: '',
+      coordFin: '',
+      trackPoints: [],
+      distRecorrida: 0,
+      sitePhoto: '',
+      rows: Array.from({ length: 10 }, (_, i) => emptyRow(i + 1))
+    };
+  }
+
+  function emptyRow(num) {
+    return {
+      n: num,
+      hora: '',
+      especie: '',
+      cantidad: '',
+      ve: '',
+      dentroFuera: '',
+      metro: '',
+      fotoDesc: '',
+      observaciones: '',
+      photo: ''
+    };
+  }
+
+  // Inicialización
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedCurrent = localStorage.getItem(CURRENT_KEY);
+    if (savedCurrent) {
+      try {
+        state = JSON.parse(savedCurrent);
+      } catch (e) {
+        state = createDefaultState();
+      }
+    }
+    renderAll();
+    updateSavedCount();
+  });
+
+  function renderAll() {
+    document.getElementById('fecha').value = state.fecha || '';
+    document.getElementById('numero').value = state.numero || '';
+    document.getElementById('ambienteOtro').value = state.ambienteOtro || '';
+    document.getElementById('horaInicio').value = state.horaInicio || '';
+    document.getElementById('horaFin').value = state.horaFin || '';
+    document.getElementById('observador').value = state.observador || '';
+    document.getElementById('observador2').value = state.observador2 || '';
+    document.getElementById('anotador').value = state.anotador || '';
+    document.getElementById('fotosCodigo').value = state.fotosCodigo || '';
+    document.getElementById('coordinador').value = state.coordinador || '';
+    document.getElementById('coordenadas').value = state.coordenadas || '';
+    document.getElementById('radioPunto').value = state.radioPunto || '30 m';
+    document.getElementById('coordInicio').value = state.coordInicio || '';
+    document.getElementById('coordFin').value = state.coordFin || '';
+
+    // Tipo
+    document.querySelectorAll('#tipoGroup .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.val === state.tipo);
+    });
+    document.getElementById('puntoSection').style.display = state.tipo === 'Punto' ? 'block' : 'none';
+    document.getElementById('transectoSection').style.display = state.tipo === 'Transecto' ? 'block' : 'none';
+
+    // Ambiente
+    document.querySelectorAll('#ambienteGroup .chip').forEach(c => {
+      c.classList.toggle('active', (state.ambiente || []).includes(c.dataset.val));
+    });
+    document.getElementById('ambienteOtro').style.display = (state.ambiente || []).includes('Otro') ? 'block' : 'none';
+
+    // Clima
+    document.querySelectorAll('#climaGroup .chip').forEach(c => {
+      c.classList.toggle('active', (state.clima || []).includes(c.dataset.val));
+    });
+
+    // Ruido
+    document.querySelectorAll('#ruidoGroup .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.val === state.ruido);
+    });
+
+    // Foto sitio
+    const siteCont = document.getElementById('sitePhotoContainer');
+    if (state.sitePhoto) {
+      siteCont.style.display = 'flex';
+      document.getElementById('sitePhotoThumb').src = state.sitePhoto;
+    } else {
+      siteCont.style.display = 'none';
+    }
+
+    recalcTransect();
+    renderRows();
+  }
+
+  function renderRows() {
+    const container = document.getElementById('rowsContainer');
+    container.innerHTML = '';
+    const isTransect = state.tipo === 'Transecto';
+
+    state.rows.forEach((r, idx) => {
+      const div = document.createElement('div');
+      div.className = 'obs-card';
+      div.innerHTML = `
+        <div class="obs-header">
+          <span>Registro #${idx + 1}</span>
+          <div class="row-inline">
+            <button class="btn btn-sm btn-secondary" onclick="setRowNow(${idx})">🕒 Hora</button>
+            ${state.rows.length > 1 ? `<button class="btn btn-sm btn-danger" onclick="removeRow(${idx})">✕</button>` : ''}
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Hora</label>
+            <input type="time" value="${r.hora || ''}" onchange="updateRow(${idx}, 'hora', this.value)" />
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label>Especie</label>
+            <input type="text" placeholder="Nombre común o científico" value="${escapeHtml(r.especie || '')}" oninput="updateRow(${idx}, 'especie', this.value)" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="field">
+            <label>N° aprox.</label>
+            <input type="number" min="1" placeholder="1" value="${r.cantidad || ''}" oninput="updateRow(${idx}, 'cantidad', this.value); updateTotals();" />
+          </div>
+          <div class="field">
+            <label>V / E</label>
+            <select onchange="updateRow(${idx}, 've', this.value)">
+              <option value="" ${!r.ve ? 'selected' : ''}>--</option>
+              <option value="V" ${r.ve === 'V' ? 'selected' : ''}>V (Visto)</option>
+              <option value="E" ${r.ve === 'E' ? 'selected' : ''}>E (Escuchado)</option>
+              <option value="V/E" ${r.ve === 'V/E' ? 'selected' : ''}>V/E (Ambos)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Dentro / Fuera</label>
+            <select onchange="updateRow(${idx}, 'dentroFuera', this.value)">
+              <option value="" ${!r.dentroFuera ? 'selected' : ''}>--</option>
+              <option value="Dentro" ${r.dentroFuera === 'Dentro' ? 'selected' : ''}>Dentro</option>
+              <option value="Fuera" ${r.dentroFuera === 'Fuera' ? 'selected' : ''}>Fuera</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="field">
+            <label>Foto / Descripción ${isTransect ? '(y Metro 0–100 m)' : ''}</label>
+            <div class="row-inline">
+              ${isTransect ? `<input type="number" min="0" max="100" placeholder="m" style="width:68px;" value="${r.metro || ''}" oninput="updateRow(${idx}, 'metro', this.value)" title="Metro del transecto (0-100m)" />` : ''}
+              <input type="text" placeholder="Ej. Macho adulto, plumaje..." value="${escapeHtml(r.fotoDesc || '')}" oninput="updateRow(${idx}, 'fotoDesc', this.value)" />
+              <button class="btn btn-sm btn-secondary" onclick="triggerPhoto('rowCam_${idx}')" title="Tomar foto del ave">📷</button>
+              <button class="btn btn-sm btn-info" onclick="triggerPhoto('rowGal_${idx}')" title="Elegir de galería">🖼️</button>
+            </div>
+            <input type="file" id="rowCam_${idx}" accept="image/*" capture="environment" style="display:none;" onchange="handleRowPhoto(this, ${idx})" />
+            <input type="file" id="rowGal_${idx}" accept="image/*" style="display:none;" onchange="handleRowPhoto(this, ${idx})" />
+          </div>
+          <div class="field">
+            <label>Observaciones (ej. "vuelo")</label>
+            <div class="row-inline">
+              <input type="text" placeholder='Ej. vuelo, perchado, forrajeando...' value="${escapeHtml(r.observaciones || '')}" oninput="updateRow(${idx}, 'observaciones', this.value)" />
+              <button class="btn btn-sm btn-warning" onclick="appendVuelo(${idx})" title="Anotar vuelo">Vuelo</button>
+            </div>
+          </div>
+        </div>
+
+        ${r.photo ? `
+          <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+            <img src="${r.photo}" class="thumb-preview" onclick="openImageModal(state.rows[${idx}].photo, 'Ave #${idx + 1}: ${escapeHtml(r.especie || 'Sin nombre')}')" />
+            <button class="btn btn-sm btn-danger" onclick="removeRowPhoto(${idx})">Quitar foto</button>
+          </div>
+        ` : ''}
+      `;
+      container.appendChild(div);
+    });
+
+    updateTotals();
+  }
+
+  function updateRow(idx, key, val) {
+    state.rows[idx][key] = val;
+    autoSave();
+  }
+
+  function setRowNow(idx) {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    state.rows[idx].hora = `${hh}:${mm}`;
+    renderRows();
+    autoSave();
+  }
+
+  function appendVuelo(idx) {
+    const cur = state.rows[idx].observaciones || '';
+    state.rows[idx].observaciones = cur ? `${cur}, vuelo` : 'vuelo';
+    renderRows();
+    autoSave();
+  }
+
+  function addRow() {
+    state.rows.push(emptyRow(state.rows.length + 1));
+    renderRows();
+    autoSave();
+  }
+
+  function removeRow(idx) {
+    state.rows.splice(idx, 1);
+    state.rows.forEach((r, i) => r.n = i + 1);
+    renderRows();
+    autoSave();
+  }
+
+  function updateTotals() {
+    let ind = 0;
+    let esp = 0;
+    state.rows.forEach(r => {
+      if ((r.especie && r.especie.trim()) || r.cantidad) {
+        esp++;
+        ind += parseInt(r.cantidad, 10) || 1;
+      }
+    });
+    document.getElementById('totalInd').textContent = ind;
+    document.getElementById('totalEsp').textContent = esp;
+  }
+
+  function setTipo(tipo) {
+    state.tipo = tipo;
+    if (tipo === 'Punto' && watchId !== null) {
+      toggleLiveTracking();
+    }
+    renderAll();
+    autoSave();
+  }
+
+  function toggleChip(el, field) {
+    const val = el.dataset.val;
+    if (!Array.isArray(state[field])) state[field] = [];
+    const idx = state[field].indexOf(val);
+    if (idx >= 0) state[field].splice(idx, 1);
+    else state[field].push(val);
+    renderAll();
+    autoSave();
+  }
+
+  function setSingleChip(el, field) {
+    const val = el.dataset.val;
+    state[field] = state[field] === val ? '' : val;
+    renderAll();
+    autoSave();
+  }
+
+  function setNow(inputId) {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById(inputId).value = `${hh}:${mm}`;
+    autoSave();
+  }
+
+  function autoSave() {
+    state.fecha = document.getElementById('fecha').value;
+    state.numero = document.getElementById('numero').value;
+    state.ambienteOtro = document.getElementById('ambienteOtro').value;
+    state.horaInicio = document.getElementById('horaInicio').value;
+    state.horaFin = document.getElementById('horaFin').value;
+    state.observador = document.getElementById('observador').value;
+    state.observador2 = document.getElementById('observador2').value;
+    state.anotador = document.getElementById('anotador').value;
+    state.fotosCodigo = document.getElementById('fotosCodigo').value;
+    state.coordinador = document.getElementById('coordinador').value;
+    state.coordenadas = document.getElementById('coordenadas').value;
+    state.radioPunto = document.getElementById('radioPunto').value;
+    state.coordInicio = document.getElementById('coordInicio').value;
+    state.coordFin = document.getElementById('coordFin').value;
+
+    try {
+      localStorage.setItem(CURRENT_KEY, JSON.stringify(state));
+      saveToArchive(state);
+      const now = new Date();
+      document.getElementById('statusSave').textContent = `Guardado ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+    } catch (e) {
+      document.getElementById('statusSave').textContent = '⚠️ Memoria llena (elimina fotos antiguas)';
+    }
+  }
+
+  function saveToArchive(ficha) {
+    let list = getSavedList();
+    const idx = list.findIndex(item => item.id === ficha.id);
+    if (idx >= 0) list[idx] = ficha;
+    else list.unshift(ficha);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateSavedCount();
+  }
+
+  function getSavedList() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function updateSavedCount() {
+    document.getElementById('savedCount').textContent = getSavedList().length;
+  }
+
+  function newRecord() {
+    if (watchId !== null) toggleLiveTracking();
+    state = createDefaultState();
+    alert100Shown = false;
+    renderAll();
+    autoSave();
+  }
+
+  function openSavedModal() {
+    const list = getSavedList();
+    const container = document.getElementById('savedList');
+    if (!list.length) {
+      container.innerHTML = '<p style="color:var(--muted);">No hay fichas guardadas aún.</p>';
+    } else {
+      container.innerHTML = list.map(f => {
+        const regCount = (f.rows || []).filter(r => r.especie && r.especie.trim()).length;
+        return `
+          <div class="saved-item">
+            <div>
+              <div style="font-weight:700; font-size:0.88rem;">${f.tipo} ${escapeHtml(f.numero || 'S/N')} — ${f.fecha || 'Sin fecha'}</div>
+              <div style="font-size:0.76rem; color:var(--muted);">Obs: ${escapeHtml(f.observador || 'N/A')} | ${regCount} especies</div>
+            </div>
+            <div class="row-inline">
+              <button class="btn btn-sm btn-primary" onclick="loadFicha('${f.id}')">Abrir</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteFicha('${f.id}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    document.getElementById('savedModal').classList.add('open');
+  }
+
+  function loadFicha(id) {
+    const found = getSavedList().find(f => f.id === id);
+    if (found) {
+      if (watchId !== null) toggleLiveTracking();
+      state = found;
+      renderAll();
+      localStorage.setItem(CURRENT_KEY, JSON.stringify(state));
+      closeModal('savedModal');
+    }
+  }
+
+  function deleteFicha(id) {
+    let list = getSavedList().filter(f => f.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateSavedCount();
+    openSavedModal();
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  // GPS Y CÁLCULO DE TRANSECTO 100M
+  function captureGPS(targetInputId) {
+    if (!navigator.geolocation) {
+      alert('Tu dispositivo o navegador no soporta GPS.');
+      return;
+    }
+    document.getElementById('gpsAccuracy').textContent = 'Buscando satélites...';
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lon = pos.coords.longitude.toFixed(6);
+        const acc = Math.round(pos.coords.accuracy);
+        const coordStr = `${lat}, ${lon}`;
+        document.getElementById(targetInputId).value = coordStr;
+        document.getElementById('gpsAccuracy').textContent = `Precisión: ±${acc} m`;
+
+        if (targetInputId === 'coordInicio') {
+          state.trackPoints = [[parseFloat(lon), parseFloat(lat)]];
+          alert100Shown = false;
+        } else if (targetInputId === 'coordFin') {
+          state.trackPoints.push([parseFloat(lon), parseFloat(lat)]);
+        }
+        recalcTransect();
+        autoSave();
+      },
+      err => {
+        document.getElementById('gpsAccuracy').textContent = 'Error GPS';
+        alert('No se pudo obtener ubicación GPS. Verifica que la ubicación del celular esté activada.');
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  }
+
+  function toggleLiveTracking() {
+    const btn = document.getElementById('btnTrack');
+    if (watchId !== null) {
+      navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+      btn.textContent = '▶ Iniciar Rastreo GPS';
+      btn.className = 'btn btn-sm btn-warning';
+      return;
+    }
+    if (!navigator.geolocation) {
+      alert('GPS no disponible en este navegador.');
+      return;
+    }
+    btn.textContent = '⏹ Detener Rastreo';
+    btn.className = 'btn btn-sm btn-danger';
+    watchId = navigator.geolocation.watchPosition(
+      pos => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const acc = Math.round(pos.coords.accuracy);
+        document.getElementById('gpsAccuracy').textContent = `En vivo: ±${acc} m`;
+
+        if (!document.getElementById('coordInicio').value) {
+          document.getElementById('coordInicio').value = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+          state.trackPoints = [[lon, lat]];
+        } else {
+          state.trackPoints.push([lon, lat]);
+        }
+
+        const startCoords = parseCoordPair(document.getElementById('coordInicio').value);
+        if (startCoords) {
+          const dist = haversineMeters(startCoords.lat, startCoords.lon, lat, lon);
+          updateTransectUI(dist);
+          if (dist >= 100 && !alert100Shown) {
+            alert100Shown = true;
+            document.getElementById('coordFin').value = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+            if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+            alert('¡Meta alcanzada! Has completado los 100 metros del transecto. Se guardó la Coordenada Final.');
+          }
+        }
+        autoSave();
+      },
+      err => {
+        document.getElementById('gpsAccuracy').textContent = 'Señal GPS débil';
+      },
+      { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
+    );
+  }
+
+  function recalcTransect() {
+    const c1 = parseCoordPair(document.getElementById('coordInicio').value);
+    const c2 = parseCoordPair(document.getElementById('coordFin').value);
+    if (c1 && c2) {
+      const dist = haversineMeters(c1.lat, c1.lon, c2.lat, c2.lon);
+      updateTransectUI(dist);
+    } else {
+      updateTransectUI(0);
+    }
+  }
+
+  function updateTransectUI(dist) {
+    state.distRecorrida = dist;
+    document.getElementById('distActual').textContent = dist.toFixed(1);
+    const pct = Math.min(100, (dist / 100) * 100);
+    document.getElementById('transectProgress').style.width = `${pct}%`;
+  }
+
+  function parseCoordPair(str) {
+    if (!str) return null;
+    const parts = str.split(',').map(s => parseFloat(s.trim()));
+    if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+      return { lat: parts[0], lon: parts[1] };
+    }
+    return null;
+  }
+
+  function haversineMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  // FOTOS Y COMPRESIÓN CON ESTAMPADO DE COORDENADAS
+  function triggerPhoto(inputId) {
+    document.getElementById(inputId).click();
+  }
+
+  function handleSitePhoto(input) {
+    if (!input.files || !input.files[0]) return;
+    const stamp = document.getElementById('stampGps').checked;
+    const coordsText = state.tipo === 'Punto'
+      ? (document.getElementById('coordenadas').value || 'Sin GPS')
+      : `Ini: ${document.getElementById('coordInicio').value || 'N/A'}`;
+    const labelText = `Aves de Sogay | ${state.tipo} ${state.numero || ''} | ${state.fecha} | ${coordsText}`;
+
+    compressImage(input.files[0], stamp ? labelText : '', dataUrl => {
+      state.sitePhoto = dataUrl;
+      renderAll();
+      autoSave();
+    });
+  }
+
+  function removeSitePhoto() {
+    state.sitePhoto = '';
+    renderAll();
+    autoSave();
+  }
+
+  function handleRowPhoto(input, idx) {
+    if (!input.files || !input.files[0]) return;
+    const esp = state.rows[idx].especie || `Reg #${idx + 1}`;
+    const labelText = `Sogay | ${esp} | ${state.fecha} ${state.rows[idx].hora || ''}`;
+    compressImage(input.files[0], labelText, dataUrl => {
+      state.rows[idx].photo = dataUrl;
+      renderRows();
+      autoSave();
+    });
+  }
+
+  function removeRowPhoto(idx) {
+    state.rows[idx].photo = '';
+    renderRows();
+    autoSave();
+  }
+
+  function compressImage(file, watermarkText, callback) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 900;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxW) {
+          h = Math.round(h * (maxW / w));
+          w = maxW;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        if (watermarkText) {
+          const barH = Math.max(28, Math.round(h * 0.055));
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+          ctx.fillRect(0, h - barH, w, barH);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `bold ${Math.max(12, Math.round(barH * 0.48))}px sans-serif`;
+          ctx.fillText(watermarkText, 10, h - Math.round(barH * 0.32));
+        }
+        callback(canvas.toDataURL('image/jpeg', 0.72));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openImageModal(src, title) {
+    if (!src) return;
+    document.getElementById('imgModalTitle').textContent = title;
+    document.getElementById('imgModalFull').src = src;
+    document.getElementById('imgDownloadLink').href = src;
+    document.getElementById('imgModal').classList.add('open');
+  }
+
+  // EXPORTACIÓN A GOOGLE EARTH (.KML)
+  function exportKML() {
+    autoSave();
+    const validRows = state.rows.filter(r => r.especie && r.especie.trim());
+    const tableRowsHtml = validRows.map(r => `
+      <tr>
+        <td>${r.n}</td>
+        <td>${escapeXml(r.hora)}</td>
+        <td><b>${escapeXml(r.especie)}</b></td>
+        <td>${escapeXml(r.cantidad || '1')}</td>
+        <td>${escapeXml(r.ve)}</td>
+        <td>${escapeXml(r.dentroFuera)}</td>
+        <td>${escapeXml(r.observaciones)}</td>
+      </tr>
+    `).join('');
+
+    const siteImgHtml = state.sitePhoto
+      ? `<p><img src="${state.sitePhoto}" width="320" /></p>`
+      : '';
+
+    const descHtml = `
+      <![CDATA[
+        <h3>Ficha de Campo – Aves de Sogay</h3>
+        <p><b>Fecha:</b> ${state.fecha} | <b>Tipo:</b> ${state.tipo} ${escapeXml(state.numero)}<br/>
+        <b>Ambiente:</b> ${escapeXml((state.ambiente || []).join(', '))} ${escapeXml(state.ambienteOtro)}<br/>
+        <b>Horario:</b> ${state.horaInicio} - ${state.horaFin} | <b>Clima:</b> ${escapeXml((state.clima || []).join(', '))} | <b>Ruido:</b> ${state.ruido}<br/>
+        <b>Observador:</b> ${escapeXml(state.observador)} | <b>Coordinador:</b> ${escapeXml(state.coordinador)}</p>
+        ${siteImgHtml}
+        <table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse;font-size:12px;">
+          <tr style="background:#1e5631;color:#fff;">
+            <th>N°</th><th>Hora</th><th>Especie</th><th>Cant.</th><th>V/E</th><th>D/F</th><th>Obs.</th>
+          </tr>
+          ${tableRowsHtml}
+        </table>
+      ]]>
+    `;
+
+    let placemarks = '';
+    if (state.tipo === 'Punto') {
+      const pt = parseCoordPair(state.coordenadas);
+      if (!pt) {
+        alert('Ingresa o captura las Coordenadas del Punto antes de exportar a Google Earth.');
+        return;
+      }
+      placemarks += `
+        <Placemark>
+          <name>Punto ${escapeXml(state.numero || 'S/N')} - Aves de Sogay (${state.fecha})</name>
+          <description>${descHtml}</description>
+          <Point><coordinates>${pt.lon},${pt.lat},0</coordinates></Point>
+        </Placemark>
+      `;
+    } else {
+      const pIni = parseCoordPair(state.coordInicio);
+      const pFin = parseCoordPair(state.coordFin);
+      if (!pIni) {
+        alert('Captura al menos la Coordenada Inicial (0 m) del Transecto para exportar a Google Earth.');
+        return;
+      }
+      const lineCoords = (state.trackPoints && state.trackPoints.length >= 2)
+        ? state.trackPoints.map(p => `${p[0]},${p[1]},0`).join(' ')
+        : (pFin ? `${pIni.lon},${pIni.lat},0 ${pFin.lon},${pFin.lat},0` : `${pIni.lon},${pIni.lat},0`);
+
+      placemarks += `
+        <Placemark>
+          <name>Transecto ${escapeXml(state.numero || 'S/N')} (${state.distRecorrida.toFixed(1)} m)</name>
+          <description>${descHtml}</description>
+          <Style><LineStyle><color>ff31561e</color><width>4</width></LineStyle></Style>
+          <LineString><tessellate>1</tessellate><coordinates>${lineCoords}</coordinates></LineString>
+        </Placemark>
+        <Placemark>
+          <name>Inicio Transecto ${escapeXml(state.numero || '')} (0 m)</name>
+          <Point><coordinates>${pIni.lon},${pIni.lat},0</coordinates></Point>
+        </Placemark>
+      `;
+      if (pFin) {
+        placemarks += `
+          <Placemark>
+            <name>Fin Transecto ${escapeXml(state.numero || '')} (100 m)</name>
+            <Point><coordinates>${pFin.lon},${pFin.lat},0</coordinates></Point>
+          </Placemark>
+        `;
+      }
+    }
+
+    // Marcadores individuales para aves con foto
+    const basePt = state.tipo === 'Punto' ? parseCoordPair(state.coordenadas) : parseCoordPair(state.coordInicio);
+    if (basePt) {
+      validRows.forEach((r, idx) => {
+        if (r.photo) {
+          placemarks += `
+            <Placemark>
+              <name>${escapeXml(r.especie)} (${r.cantidad || 1})</name>
+              <description><![CDATA[
+                <b>Especie:</b> ${escapeXml(r.especie)}<br/>
+                <b>Hora:</b> ${r.hora} | <b>V/E:</b> ${r.ve} | <b>Obs:</b> ${escapeXml(r.observaciones)}<br/>
+                <img src="${r.photo}" width="300" />
+              ]]></description>
+              <Point><coordinates>${basePt.lon + (idx * 0.00002)},${basePt.lat},0</coordinates></Point>
+            </Placemark>
+          `;
+        }
+      });
+    }
+
+    const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Aves de Sogay - ${state.tipo} ${escapeXml(state.numero || '')}</name>
+    ${placemarks}
+  </Document>
+</kml>`;
+
+    downloadFile(kml, `Aves_Sogay_${state.tipo}_${state.numero || 'SN'}_${state.fecha}.kml`, 'application/vnd.google-earth.kml+xml');
+  }
+
+  // EXPORTACIÓN EXCEL (.CSV)
+  function exportCSV() {
+    autoSave();
+    const headers = [
+      'Fecha', 'Tipo', 'Numero', 'Ambiente', 'Hora_Inicio', 'Hora_Fin',
+      'Coordenadas_Punto', 'Coord_Inicio_0m', 'Coord_Fin_100m', 'Distancia_m',
+      'Clima', 'Ruido', 'Observador', 'Observador_2', 'Anotador', 'Fotos_Cod', 'Coordinador',
+      'Reg_N', 'Hora_Obs', 'Especie', 'N_Aprox', 'V_E', 'Dentro_Fuera', 'Metro_Transecto', 'Foto_Descripcion', 'Observaciones'
+    ];
+
+    const amb = [...(state.ambiente || []), state.ambienteOtro].filter(Boolean).join(' / ');
+    const cli = (state.clima || []).join(' / ');
+
+    const rowsToExport = state.rows.filter(r => r.especie || r.hora || r.observaciones);
+    const dataRows = (rowsToExport.length ? rowsToExport : [emptyRow(1)]).map(r => [
+      state.fecha, state.tipo, state.numero, amb, state.horaInicio, state.horaFin,
+      state.coordenadas, state.coordInicio, state.coordFin, state.distRecorrida.toFixed(1),
+      cli, state.ruido, state.observador, state.observador2, state.anotador, state.fotosCodigo, state.coordinador,
+      r.n, r.hora, r.especie, r.cantidad, r.ve, r.dentroFuera, r.metro, r.fotoDesc, r.observaciones
+    ]);
+
+    const csvContent = '﻿' + [headers, ...dataRows]
+      .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
+      .join('
+');
+
+    downloadFile(csvContent, `Aves_Sogay_${state.tipo}_${state.numero || 'SN'}_${state.fecha}.csv`, 'text/csv;charset=utf-8;');
+  }
+
+  function copySummary() {
+    autoSave();
+    const valid = state.rows.filter(r => r.especie && r.especie.trim());
+    const lines = [
+      `🌿 *FICHA DE CAMPO – AVES DE SOGAY*`,
+      `📅 Fecha: ${state.fecha} | ${state.tipo}: ${state.numero || 'S/N'}`,
+      `📍 GPS: ${state.tipo === 'Punto' ? (state.coordenadas || 'N/A') : `Ini ${state.coordInicio || 'N/A'} -> Fin ${state.coordFin || 'N/A'} (${state.distRecorrida.toFixed(1)} m)`}`,
+      `👤 Obs: ${state.observador || 'N/A'} | Clima: ${(state.clima || []).join(', ') || 'N/A'}`,
+      `🐦 *Registros (${valid.length}):*`,
+      ...valid.map(r => `• ${r.hora || '--:--'} | ${r.especie} (${r.cantidad || 1}) [${r.ve || '-'}] ${r.dentroFuera || ''} ${r.observaciones ? '- ' + r.observaciones : ''}`)
+    ];
+    navigator.clipboard.writeText(lines.join('
+')).then(() => {
+      alert('Resumen copiado al portapapeles. Listo para pegar en WhatsApp.');
+    });
+  }
+
+  function downloadFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function escapeXml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+</script>
+</body>
+</html>
